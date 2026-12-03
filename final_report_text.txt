@@ -1,0 +1,496 @@
+DOCX PARAGRAPHS
+–––Assignment 2
+Independent Project II 
+Final Report
+TASK FORCE
+Morgan Dora 2327894
+BSc Applied Computing
+Lecturer: renuga R.
+University of Wales, Trinity Saint David, London Campus 01/10/2026
+DECLARATION FORM AND FORM OF CONSENT
+ABSTRACT
+My proposed project is an assistive mobile application called Task Force, which combines AI-assisted automation with Python-based logic to support individuals experiencing executive function challenges. The motivation for this project is informed by my own experiences as an individual with autism and ADHD, providing insight into the difficulties that many neurodivergent adults and students face in their daily lives.
+Many people with ADHD, autism, and related conditions experience challenges with task initiation, time management, organisation, prioritisation, and maintaining routines. Existing productivity applications often assume users can consistently plan and self-manage their activities, which may not suit individuals with executive function difficulties.
+Word Limit The maximum word limit for the project is 10,000 words.   Other relevant material, e.g., code listings, may be included in appendices and do not contribute to the word limit.
+CHAPTER 1 
+INTRODUCTION
+
+The proposed application aims to provide practical support through task management, AI-assisted task breakdown, reminders, calendar integration, and voice input in a simple, accessible interface. The goal is to reduce cognitive overload and help users manage everyday responsibilities more effectively.
+The system will be developed using a user-centred approach, with a Flutter-based mobile front end, a Python/FastAPI backend, and a confirmation-based automation engine that keeps users in control of automated actions. Research into assistive technologies, human-centred artificial intelligence, and mobile application development will inform the design and requirements.
+The prototype will be evaluated through usability, accessibility, functional, and performance testing. Ethical considerations, including privacy, transparency, informed consent, data minimisation, and user autonomy, will be incorporated throughout development.
+The expected outcome is a minimum viable product (MVP) together with recommendations for the future development of responsible AI-assisted tools that support neurodivergent individuals in managing tasks, routines, and daily activities.
+Objectives: 
+Investigate the executive function challenges experienced by neurodivergent adults and students, with particular focus on task initiation, time management, organisation, prioritisation, and routine maintenance.
+Review existing assistive and productivity applications to identify gaps in support for users with ADHD, autism, and related conditions.                                                              
+Design a simple, accessible, and user-centred mobile application interface that reduces cognitive overload and supports independent task management.                               Develop an MVP of Task Force using a Flutter mobile front end and a Python/Fast API backend.                                                                                                                 
+Implement key features including task management, AI-assisted task breakdown, reminders, calendar integration, voice input, and a confirmation-based automation system that preserves user control.                                                                                 
+Incorporate ethical principles throughout the design, including privacy, transparency, informed consent, data minimisation, and user autonomy.                                              
+Evaluate the prototype through usability, accessibility, functional, and performance testing to assess its effectiveness and identify areas for future improvement.
+Functional Requirements (Essential)
+The system allows users to create, view, edit, and delete tasks.
+Allow users to assign deadlines, priorities, and categories to tasks.
+Provide AI-assisted task breakdown to turn larger tasks into smaller, manageable steps.
+Allow users to set reminders and receive notifications for upcoming or overdue tasks.
+Support recurring tasks and routine management.
+Integrate with a calendar so users can view tasks alongside scheduled events.
+Support voice input for adding tasks or reminders.
+Allow users to mark tasks as complete and track progress.
+Use a confirmation-based automation process so that automated actions require user approval.
+The system shall store user task data securely for later access and ongoing use.
+Non-Functional Requirements
+The system shall provide a simple, clear, and accessible user interface designed to reduce cognitive overload.
+The system shall be usable on mobile devices through a Flutter-based application.
+The system shall respond to user actions within an acceptable time, with core features operating smoothly and without noticeable delay.
+The system shall be reliable, with task data saved accurately and reminders functioning consistently.
+The system shall protect user privacy through secure data handling, data minimisation, and clear consent mechanisms.
+The system shall provide transparency by making it clear when AI or automation features are being used.
+The system shall maintain user autonomy by ensuring the user remains in control of automated actions.
+The system shall be maintainable through a modular architecture using Flutter on the front end and FastAPI on the back end.
+The system shall be scalable so that future features can be added without major redesign.
+The system shall be tested for usability, accessibility, functionality, and performance
+The system shall detect emotions. ( implement ) must do researches !!
+CHAPTER 2 
+RESEARCH & REVIEW OF LITERATURE
+The proposed application will be developed as an assistive productivity and daily-support tool for neurodivergent users, rather than as a diagnostic system.                                 Current ADHD AI research shows that machine learning and deep learning can support classification, but the evidence also highlights limitations in dataset quality, modality coverage, explainability, and real-world clinical deployment [1], [2].
+The app should focus on helping users manage executive-function challenges through planning, reminders, structured support, and accessible interaction.
+The choice of Flutter for the mobile frontend is supported by the multi-platform development literature, which shows that cross-platform approaches can reduce duplicated work, improve delivery speed, and still provide strong interface quality across Android and iOS [3]-[5].
+This makes Flutter a suitable choice for both a computing portfolio project and a startup prototype, since one codebase can support both platforms while reducing development time. The planned backend stack of Python and FastAPI is also appropriate because research on LLM-enabled mobile apps shows that most real applications rely on API-based or backend-hosted models rather than running large models directly on the device, mainly due to device constraints, infrastructure complexity, and API management challenges [6].
+ADHD-focused studies suggest that users benefit from structured tools that support planning, focus, task prioritisation, and emotional self-management [7], [8].
+Although one of these studies examined a social robot rather than a phone application, the transferable finding is that guided support can reduce overwhelm and improve organisation [8].
+The app should help the user quickly capture a goal, break it into manageable steps, and convert those steps into reminders or calendar actions.
+Voice input should be treated as a core accessibility feature rather than an optional extra. Assistive writing research shows that speech-based systems can reduce barriers for users who struggle with writing, typing, or task initiation [9]. 
+In this project, voice input would allow users to express needs more naturally, after which the app can translate that input into task suggestions, schedules, or reminder options. This is especially relevant for users who may find traditional text entry slow, frustrating, or cognitively demanding.
+The user interface should be designed around low cognitive load, predictability, and user control. The assistive technology literature emphasises accessibility, affordability, usability, and independence as core design goals [11].
+Ethical AI literature also stresses transparency and human control when intelligent systems are embedded in daily life [12].
+In addition, Flutter-specific research warns that heavy use of network images, caching, and animation can create performance and consistency problems across devices [10].
+For that reason, the interface should remain lightweight, visually calm, and easy to navigate, with clear prompts and limited unnecessary motion.
+The AI automation layer should begin with narrow, dependable workflows rather than a full multi-agent ecosystem. In the MVP, the automation system should identify user intent, suggest tasks, create reminder options, support scheduling, and return simple recommendations that the user can approve or edit. This approach is supported by the research on mobile LLM integration, which shows that AI-enabled apps often face practical infrastructure and maintenance challenges [6].
+Ethical AI research also supports this, arguing that users should retain control over automated decisions and understand how AI is being used [12].
+For this reason, the app should use a confirmation-based workflow, where important actions such as creating calendar events or reminders are suggested first and only completed after user approval.
+The project should build security, privacy, and trust in from the start. Flutter applications remain vulnerable to reverse engineering, tampering, and insecure client-side handling if security is weak [13].
+Since this app may handle personal routines, schedules, voice inputs, and reflective wellbeing information, sensitive operations should stay on the backend rather than in the mobile client. API keys should never be stored directly in the app, and secure authentication, encrypted communication, and minimal local storage of sensitive information should be used. These measures also support the ethical requirement that AI systems should protect privacy and operate in a transparent, user-centred manner [12].
+The longer-term roadmap should be phased. Phase 1 should deliver the MVP with tasks, reminders, calendar integration, voice capture, AI chat, and confirmation-based automation. Phase 2 can introduce photo analysis, recurring routines, and smarter scheduling. This is supported by assistive technology research showing that open-source and computer-vision-based assistive systems can be useful when they are robust and tested properly [11].
+Phase 3 can explore the multi-agent vision, such as planner, reminder, vision, and coaching agents working together. However, current ADHD AI research suggests that advanced intelligent support should only be added after the core system is stable, explainable, and trustworthy [1], [2], [12].
+Overall, the literature supports building a practical assistive mobile app first rather than an overly complex AI platform. The strongest evidence supports Flutter for cross-platform delivery, a backend-hosted AI architecture, executive-function support features, voice accessibility, and strong security and privacy controls [3]-[6], [11]-[13].
+More advanced features such as multi-agent reasoning and specialised coaching should be treated as future development once the MVP is reliable and user-tested. 
+REFWORK already have 19 inserted academic sources see REFWORK
+[R1] Chen, J., Meng, Y., and Nie, K. (2026)
+"Not Just Me and My To-Do List": Understanding Challenges of Task Management for Adults with ADHD and the Need for AI-Augmented Social Scaffolds
+Relevant because it directly studies task-management challenges in adults with ADHD.Use it to justify calm planning support, breakdown help, and socially aware scaffolding.
+•	Current status from source page: accepted to CSCW 2026.
+Links:
+•	arXiv: https://arxiv.org/abs/2603.17258
+•	DOI: https://doi.org/10.48550/arXiv.2603.17258
+[R2] Tan, V., Jost, L., Gerken, J., and Pascher, M. (2026)
+Preliminary Results of a Scoping Review on Assistive Technologies for Adults with ADHD
+Relevant because it surveys the current assistive-technology landscape for adults with ADHD.Use it to justify a practical support-tool focus and a phased roadmap.
+Current status from source page: work in progress / preprint.
+Links:
+•	arXiv: https://arxiv.org/abs/2601.21791
+•	DOI: https://doi.org/10.48550/arXiv.2601.21791
+[R3] O'Connell, A., Banga, A., Ayissi, J., Yaminrafie, N., Ko, E., Le, A., Cislowski, B., and Mataric, M. (2024)
+Design and Evaluation of a Socially Assistive Robot Schoolwork Companion for College Students with ADHD
+Relevant as supporting evidence that guided, supportive interaction can be positively received by users with ADHD-related challenges.Use cautiously because the modality is a robot companion, not a phone app.
+Links:
+•	arXiv: https://arxiv.org/abs/2401.06289
+•	Related DOI from source page: https://doi.org/10.1145/3610977.3634929
+[R4] Kumar, D. et al. (2023)
+Speakerly: A Voice-based Writing Assistant for Text Composition
+Relevant for treating voice as a practical input modality for fast capture and composition.Useful for MVP voice-flow design and backend speech pipeline thinking.
+Links:
+arXiv: https://arxiv.org/abs/2310.16251
+[R5] Darvishy, A., Hutter, H.-P., Beljulji, E., and Heeb, Z. (2023)
+A new conversational interaction concept for document creation and editing on mobile devices for visually impaired users
+Relevant because it supports voice interaction on mobile as easy and intuitive for some users.Also important because it warns against relying on voice alone.
+Links:
+•	arXiv: https://arxiv.org/abs/2301.02546
+[R6] de Andrade, P. R. M., Albuquerque, A. B., Frota, O. F., Silveira, R. V., and da Silva, F. A. (2015)
+Cross platform app: a comparative study
+Relevant for the strategic value of cross-platform mobile development.
+Use it as broad support for single-codebase delivery, not as Flutter-only evidence.
+Links:
+•	arXiv: https://arxiv.org/abs/1503.03511
+[R7] Martinez, M. and Lecomte, S. (2017)
+Towards the quality improvement of cross-platform mobile applications
+Relevant because it discusses the cost, maintenance, and lifecycle motivations for cross-platform frameworks.Use it as broad support for the Flutter choice by inference.
+Links:
+•	arXiv: https://arxiv.org/abs/1701.06767
+[R8] Tahaei, M., Constantinides, M., Quercia, D., and Muller, M. (2023)
+A Systematic Literature Review of Human-Centered, Ethical, and Responsible AI
+Relevant for governance, fairness, explainability, privacy, and human-centred design.
+Use it to justify user control and transparent AI behaviour. Current status from source page: submitted to ACM Computing Surveys.
+Links:
+•	arXiv: https://arxiv.org/abs/2302.05284
+•	DOI: https://doi.org/10.48550/arXiv.2302.05284
+[R9] Liu, H. et al. (2021) Trustworthy AI: A Computational Perspective
+Relevant because it summarises major trustworthy-AI dimensions including safety, explainability, privacy, and accountability.Use it to justify approval logging, privacy, and secure defaults.
+Links:
+•	arXiv: https://arxiv.org/abs/2107.06641
+•	DOI: https://doi.org/10.48550/arXiv.2107.06641
+[R10] Guo, T. (2017) Cloud-based or On-device: An Empirical Study of Mobile Deep Inference
+Relevant because it empirically compares mobile and cloud inference constraints.
+Useful for justifying backend-hosted inference in the MVP.
+Links:
+•	arXiv: https://arxiv.org/abs/1707.04610
+•	DOI: https://doi.org/10.48550/arXiv.1707.04610
+[R11] Yan, X. and Ding, Y. (2025) Are We There Yet? A Measurement Study of Efficiency for LLM Applications on Mobile Devices
+Relevant because it examines LLM deployment tradeoffs on mobile, edge, and cloud.
+Useful for justifying a backend-hosted LLM architecture for the first release.
+Links: 
+arXiv: https://arxiv.org/abs/2504.00002
+Official engineering and security guidance
+[R12] Flutter documentation - Guide to app architecture (2026 page state)
+Relevant for layered app structure, separation of concerns, MVVM-style UI/data split, and testability.
+Links:
+•	https://docs.flutter.dev/app-architecture/guide
+[R13] Flutter documentation - Accessibility (2026 page state)
+Relevant for screen-reader behaviour, contrast, touch target size, text scaling, and confirmation before context-switching actions.
+Links:
+•	https://docs.flutter.dev/ui/accessibility
+[R14] Flutter documentation - Performance best practices (2026 page state) 
+Relevant for avoiding expensive UI rendering patterns and early performance pitfalls.
+Links:
+•	https://docs.flutter.dev/perf/best-practices
+[R15] FastAPI documentation - Concurrency and async / await
+Relevant for I/O-heavy API design and practical async usage in backend endpoints.
+Links:
+•	https://fastapi.tiangolo.com/async/
+[R16] OWASP Mobile Application Security Testing Gui
+Relevant for mobile tampering, reverse engineering, Flutter-specific analysis concerns, and secure mobile delivery.
+Links:
+•	https://mas.owasp.org/MASTG/
+CHAPTER 3 
+DEVELOPMENT METHODOLOGY
+Principles in Software Engineering
+Hooker’s seven principles of software engineering​
+The reason it all exists​
+KISS (Keep It Simple, Stupid!)​
+Maintain the vision​
+What you produce, others will consume​
+Be open to the future​
+Plan ahead for reuse​
+Think!
+Software engineering process models
+Minimum Viable Product (MVP):
+•	Tasks
+•	Calendar
+•	Reminders
+•	Voice input
+•	AI chat
+•	Simple Python automation engine
+Used Technologies
+Python
+FastAPI
+PostgreSQL
+Flutter
+OpenAI API or open-source models
+LangGraph (for AI workflows)
+Celery (background tasks)
+Redis (fast memory/cache)
+Docker
+GitHub
+How It Applies To This Project
+This repo follows that model pretty clearly in
+ [docs/implementation-roadmap.md](/C:/Users/phddo/taskforceappdev/docs/implementation-roadmap.md) & 
+[docs/implementation-log.md](/C:/Users/phddo/taskforceappdev/docs/implementation-log.md):
+The roadmap is split into phases, each adding a usable chunk of the product.
+The team starts with small foundations first: 
+docs,
+architecture
+scaffolding
+local AI prototype.
+Then it adds more capability over time:
+Flutter shell, 
+FastAPI routes 
+automation layer
+domain model
+tasks
+reminders
+calendar
+voice
+chat
+vision
+smart scheduling.
+Existing parts are meant to be refined later, not treated as final on day one.
+Simple Example
+Build a basic version that works.
+Test and learn from it.
+Improve that version.
+Add the next feature.
+Repeat.
+Gantt Chart
+Figure 1
+Deployment steps
+Unified Software Development Process
+Unified Process
+Commonly used in industry with tools by Rational Software as the Rational Unified Process
+Many variants of the UP exist for different-sized organisations, orientations and application realms 
+Four phases
+Inception
+Elaboration
+Construction
+Transition
+The end of each phase is marked by a major milestone
+Timeboxing
+Timeboxing is a project management technique wherein each iteration is done in a time box of fixed duration
+The functionality to be built is split up so that each chunk of functionality to be added fits into a single time box
+The time box itself is split into stages
+Requirements collection
+Analysis
+Implementation
+Testing
+Each time-box uses the waterfall model. In a large organisation, dedicated teams work on each stage of the box, and the time boxes may be pipelined
+Task force Timeboxing:
+Cycle iterations, flexible scope inside each iteration.The time stays fixed, and lower-priority work moves to the next cycle if needed or cannot be completed.
+Figure 2
+Each cycle timebox should end with:
+a working demo
+tests run
+risks recorded
+implementation-log updated
+the next iteration replanned
+Pre-implementation
+What if I can't develop and complete everything on time
+Post implementation
+Software engineering process models
+Many different models exist, but all contain the basic 5 stages below 
+Communication ( developer team , also customers)
+Planning
+Modeling
+Construction 
+Modelling
+Waterfall models (Royce) Linear Model 
+Figure 3
+         Figure 4
+Throwaway prototyping​: This involves rapidly creating an initial prototype to show the stakeholders what the software will look like, then using it to specify the new requirements.​ The initial prototype is then discarded.​ The actual software is built from scratch using the requirements specified from the feedback on the prototype​
+Evolutionary prototyping​: Instead of throwing the first prototype away, it becomes the basis of the next prototype.​ This allows features to be added as the software goes through different versions. This approach is also sometimes known as the incremental model.
+Iterative and Incremental Development model
+The software engineering process model used here is Iterative and Incremental Development, with a bit of Evolutionary Prototyping.
+Justification:
+The work is split into phases, but each phase delivers a small usable piece rather than one big final build.
+(C:/Users/phddo/taskforceappdev/docs/implementation-roadmap.md).
+Building early prototypes first, like the local AI CLI, mobile scaffold, and API scaffold, then expanding them.
+The repo emphasises small, documentable changes and continuous logging of progress in docs log.md
+(C:/Users/phddo/taskforceappdev/docs/implementation-log.md).
+The MVP is clearly locked first, with later features deferred, which is typical of incremental delivery.
+Iterative and Incremental Development means building software in small parts and improving it in cycles, rather than designing it once and finishing it in a single pass.                               It also means revisiting and improving what has already been built.                                                                For example, if a simple planning endpoint exists now, it can later be replaced with PostgreSQL persistence and real automation logic.      
+      Sections:                     
+Mobile shell 
+API 
+Automation 
+Tasks
+Voice
+Photo analysis
+Evolutionary prototyping means early versions are deliberately rough, but they are not throwaway demos. They gradually evolve into real products.                                                 Example: the local AI CLI prototype and scaffolded app/backend are early working versions that help validate ideas before deeper integration. 
+Figure 5
+Other main principles
+Test, debug, and verify functionality. Check all validations; technical reviews.
+A generic process framework for software engineering involves five main sequential activities​
+1 Communication – with the customer and other stakeholders (Understand the problem)​
+2 Planning – developing a software project plan (plan a solution)​
+3 Modelling – feedback from the stakeholders into an application (plan a solution)​
+4 Construction – programming and testing the application (carry out the plan)​
+5 Deployment – Customer testing provides feedback (test the result for accuracy)
+There are also many other activities in parallel with the main activities throughout the project​
+Software project tracking and control – checking progress against the project plan​
+Risk management – identifying any risks to the project​
+Software quality assurance – defining and conducting QA​
+Technical reviews – identifying errors and removing them​
+Measurement – collecting information​
+Software configuration management – managing change​
+Reusability management – identifying what can be reused​
+Work product preparation and production – documentation
+The development lifecycle
+The development lifecycle here is a phased product-build lifecycle defined in [docs/implementation-roadmap.md] 
+(C:/Users/phddo/taskforceappdev/docs/implementation-roadmap.md).
+Planning
+Requirements, product brief, research, architecture, roadmap, references.
+Foundation Setup
+Monorepo structure, local infrastructure, env templates, contribution rules.
+Prototype Validation
+Build the local AI CLI first so the team can validate the model workflow early.
+App Bootstrap
+Create the Flutter mobile shell, routing, theme, and placeholder screens.
+Backend Bootstrap
+Create the FastAPI service, health routes, config, tests, and PostgreSQL connection path.
+Automation Layer
+Add the Python automation engine, LangGraph, Celery, Redis, and workflow scaffolding.
+Shared Domain Model
+Define users, tasks, reminders, calendar events, automation runs, and related API contracts.
+Core Features
+Implement tasks, reminders, and calendar flows first.
+Input Expansion
+Add voice capture and transcription.
+Assistant Features
+Add AI chat and short-term memory.
+Vision Features
+Add photo upload and photo-to-task analysis.
+Multi-Agent Orchestration
+Add task, reminder, calendar, vision, and decision agents working together.
+Smart Scheduling
+Add travel, weather, reminders, calendar coordination, and departure suggestions.
+Quality and Safety
+Add security, accessibility, logging, testing, and performance checks.
+Later-Phase Features
+Advanced ASD/ADHD coaching is intentionally deferred until after MVP.
+Session lifecycle for every development step in [docs/implementation-log.md] 
+(C:/Users/phddo/taskforceappdev/docs/implementation-log.md): goal, roadmap phase, references, files changed, commands run, tests, risks, and next step.)
+CHAPTER 4 
+DESIGN & IMPLEMENTATION / TESTING 
+Wireframe plan and visuals
+Figure 6
+CHAPTER 5 – EVALUATION
+Figure 7 to 11: The app as it appears on mobile devices
+Figure 12: The app as it appears in web browsers.
+ Python Automation Components and Agents
+Intent Classifier
+class IntentClassifier:
+    def classify(self, text):
+        if "appointment" in text:
+            return "calendar"
+        if "remind" in text:
+            return "reminder"
+        return "general"
+Task Manager Agent
+class TaskAgent:
+    def create_task(self, title):
+        print(f"Task created: {title}")
+Calendar Agent
+class CalendarAgent:
+    def add_event(self, title, date):
+        print(title, date)
+Reminder Agent
+class ReminderAgent:
+    def create_reminder(self, text, time):
+        print(text, time)
+Vision Agent (User uploads a photo or take a screenshot)
+class VisionAgent:
+    def analyse_image(self, image):
+        return [
+            "dirty dishes",
+            "laundry basket"
+        ]
+Decision Engine
+class DecisionEngine:
+    def decide(self, observations):
+        tasks = []
+        if "dirty dishes" in observations:
+            tasks.append("Wash dishes")
+        if "laundry basket" in observations:
+            tasks.append("Do laundry")
+        return tasks
+Long-Term Goal: Multi-Agent System
+It could have:
+Planner Agent
+Reminder Agent
+Vision Agent
+Health Agent
+ASD Support Agent
+ADHD Coach Agent
+Voice Assistant Agent
+working together.
+Master AI
+ Planner Agent
+ Reminder Agent
+ Vision Agent
+ Calendar Agent
+ Health Agent
+ ASD/ADHD Coach Agent
+ C:\Users\phddo\OneDrive - University of Wales Trinity Saint David\3.  Level 6\ACCA 6020 Independent Project module\!!!!!!!!Natural_language_processing_state_of_the_art_curre.pdf
+Development
+VS Code
+Figure 13: Vs Code HTML coding
+Figure 14: Chocolatey plugin installation
+Figure 15: Checking the version of Chocolatey in PowerShell terminal
+Figure 16: Node version check
+Figure 17:Installing git
+Figure 18: Git version check that confirms successful installation
+Figure 19: Project folder architecture check
+Figure 20: VS Code – main.dart code
+Figure 21:Flutter plugin in VS Code installed
+Figure 22: File availability check. ‘Flutter pub get’ command reads the Flutter project’s pubspec.yaml  (configuration file) and makes sure the packages and assets listed there are available to the project.
+Figure 23: The command ‘flutter run -d chrome’ resulted in an empty browser, but the app launch failed because Flutter cannot start Chrome in debug mode. Browser launch issue. That's why the 'flutter run -d web-server’ command launched it in Flutter web server mode.
+Figure 24 : 'flutter run -d web-server’ command result in web browser (debug mode)
+Figure 25: Starting the app in server
+Figure 26: Mobile app test result in browser
+Figure 27: Code main.dart
+Figure 28: Menu
+Figure 29: App menu, now responsive
+Figure 30 : Start Flutter  ‘flutter run -d web-server’ in  ‘ cd taskforce_app ‘ 
+Figure 31: Folder structure in ’ taskforce_app’
+Figure 32: VS Code – main.dart code
+Figure 33:  At OnTap :’Navigator.push opens a new page’. The item value gives that page the menu row’s name
+The App’s main menu
+Figure 34: Task manager page
+Figure 35: A task added and marked as complete manually. The screen uses ‘setState’ to redraw the task list when we add or complete a task.
+Figure 36: ‘flutter pub add shared_preferences’. This adds the package to ‘pubspec.yaml’ and downloads it:
+Figure 37: Changed 17 dependencies (flutter pub add shared_preference)
+Figure 38: Initiate:  flutter pub add shared_preference
+Flutter adds shared_preferences to the dependencies section of pubspec.yaml, then downloads the package. That lets Dart code import and use it. The pubspec.lock file records the exact package versions chosen, so the project can use a consistent set later.     In a nutshell: pubspec.yaml declares what the project needs; pub get downloads and prepares those needs. To save tasks, the app will convert them to JSON text, store that locally, and load them when Task manager opens. The current package documentation recommends SharedPreferencesAsync for new code.
+Source:
+https://pub.dev/packages/shared_preferences
+https://docs.flutter.dev/cookbook/persistence/key-value
+Figure 39: Launching debug from VS code terminal in Flutter
+Figure 40 : Launching lib\main.dart on Windows in debug mode.
+Figure 41: dart:convert lets Dart encode and decode JSON; the second import gives us access to local preferences
+Figure 42: toJson() prepares a task for saving; fromJson() rebuilds it when we load saved data.
+https://pub.dev/packages/shared_preferences
+Figure 43: This adds the storage helpers and loads saved tasks when the screen starts. Adding and completing tasks won’t save them yet; next I’ll connect those actions to ’ _saveTasks() ‘
+Figure 44: Now the added tasks and completed task are saved
+Event Organizer menu
+Figure 45: Adding a delete button to delete completed tasks if necessary
+Figure 46: New folder in lib ‘models’ this is for the AI structure 
+Figure 47: In models folder created a file ‘EventItem’ which is for event organiser
+Figure 48: Creating a new folder ‘screens’ that is for event organisee page screen
+Figure 49: In screens folder creating a file ‘event_organizer_screen.dart
+Figure 50: The code in the ‘event_organizer_screen.dart’
+Figure 51: Event organiser screen
+CHAPTER 5 
+EVALUATION
+Sub- Literature reviews Applications of Serious Games as Affective Disorder Therapies in Autistic and Neurotypical Individuals: A Literature Review
+Creating Tables  (3) .
+Organising the information into different aspects, e.g. a. application AI for autistic people, and so on .   different voiew point s…
+Poster
+CHAPTER 6 
+CONCLUSIONS AND RECOMMENDATIONS
+CHAPTER 7 
+REFLECTION
+CHAPTER 8 
+CHAPTER 9 
+APPENDICES
+DOCX TABLES
+TABLE 1
+Activity | W1-2 | W3-4 |  | W5-6 | W7-8 | W9-10 | W11-12
+Literature, scope and requirements | X | X |  |  |  |  | 
+Ethics and detailed design | X | X |  |  |  |  | 
+Core mobile and backend build |  | X |  | X | X |  | 
+AI workflow and integration |  |  |  | X | X |  | 
+Security, accessibility and testing |  |  |  |  | X | X | 
+Evaluation and analysis |  |  |  |  |  | X | X
+Final report, poster and demonstration |  |  |  |  |  |  | X
+TABLE 2
+Iteration 1: Aug 29, 2026 to July 10, 2026
+Validate Python/Flutter tooling, run local infra, verify API and local AI prototype.
+
+Iteration 2: September 10, 2026, to September 24, 2026
+Finish Flutter bootstrap, routing, theme, and placeholder screens.
+
+Iteration 3: September 27, 2026, to October 7, 2026
+Add PostgreSQL, migrations, persistence, and a stronger FastAPI structure.
+
+Iteration 4: October 10, 2026 to October 21, 2026
+Connect automation service, Redis/Celery, and the first real workflow bridge.
+
+Iteration 5: October 24, 2026, to November 4, 2026
+Deliver tasks, reminders, and calendar end-to-end.
+
+Iteration 6: November 7, 2026, to November 18, 2026
+Add voice capture and AI chat.
+
+Iteration 7: November 21, 2026, to November 27, 2026
+Add photo analysis and simple multi-agent coordination.
+
+Iteration 8: November 27, 2026, to November 30, 2026
+Add smart scheduling, testing, accessibility, security checks, and MVP hardening.
+
+Proposed MVP deadline: December 1, 2026
